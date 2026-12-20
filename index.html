@@ -67,6 +67,7 @@ footer{position:relative;padding-right:calc(max(5vw,16px) + 1cm + 16px)}footer a
 html[lang=es] .fly .fl[data-lang=es],html[lang=en] .fly .fl[data-lang=en]{display:inline-block}
 .fly .fl{margin-top:12px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;padding:8px 18px;border-radius:999px}.fly .fl:hover{filter:brightness(1.1)}
 @media(max-width:600px){.fly{align-items:flex-start}}
+article>img{cursor:zoom-in}#lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.9);display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}#lb.on{display:flex}#lb img{max-width:100%;max-height:calc(100vh - 80px);object-fit:contain;border-radius:6px;background:#fff}#lb p{color:#fff;margin:10px 0 0;font-size:15px;text-align:center}#lb button{position:absolute;top:10px;right:14px;background:none;border:0;color:#fff;font-size:34px;line-height:1;cursor:pointer;min-width:44px;min-height:44px}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -128,6 +129,10 @@ setLang(L);
 document.addEventListener('click',e=>{const a=e.target.closest('a.ln');if(!a)return;e.preventDefault();const u=location.origin+location.pathname+a.getAttribute('href');history.replaceState(null,'',a.getAttribute('href'));(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{a.classList.add('ok');a.dataset.msg=T[L].cop;setTimeout(()=>a.classList.remove('ok'),1600)}).catch(()=>{})});
 const go=()=>{const h=decodeURIComponent(location.hash.slice(1));if(!h)return;const el=document.getElementById(h);if(!el)return;el.classList.add('hl');el.scrollIntoView({block:'center'});setTimeout(()=>el.scrollIntoView({block:'center'}),700);};
 go();addEventListener('hashchange',go);
+{const lb=document.createElement('div');lb.id='lb';lb.setAttribute('role','dialog');lb.innerHTML='<button type="button" aria-label="Cerrar">×</button><img alt=""><p></p>';document.body.appendChild(lb);
+const close=()=>{lb.classList.remove('on');document.body.style.overflow=''};
+$('out').addEventListener('click',e=>{const im=e.target.closest('article>img');if(!im)return;const a=im.closest('article'),h=a.querySelector('h3').textContent,y=a.querySelector('.yr').textContent,d=a.querySelector('.d').textContent;lb.querySelector('img').src=im.src;lb.querySelector('img').alt=im.alt;lb.querySelector('p').textContent=h+' · '+y+' · '+d;lb.classList.add('on');document.body.style.overflow='hidden'});
+lb.addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape')close()});}
 }
 </script>
 </body>
