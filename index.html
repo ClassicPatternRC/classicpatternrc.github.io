@@ -129,7 +129,7 @@ document.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()
 setLang(L);
 document.addEventListener('click',e=>{const m=document.querySelector('.shm');if(m&&!e.target.closest('.shm')&&!e.target.closest('a.ln')){m.remove();document.querySelectorAll('a.ln.open').forEach(x=>x.classList.remove('open'))}
 const a=e.target.closest('a.ln');if(!a)return;e.preventDefault();const wasOpen=a.classList.contains('open');if(m){m.remove();document.querySelectorAll('a.ln.open').forEach(x=>x.classList.remove('open'))}if(wasOpen)return;
-const t=T[L],h=a.getAttribute('href'),u=location.origin+location.pathname+h,art=a.closest('article'),nm=art.querySelector('h3').textContent+' ('+art.querySelector('.yr').textContent+')';
+const t=T[L],h=a.getAttribute('href'),u=location.origin+location.pathname.replace(/[^/]*$/,'')+(L==='en'?'en/':'a/')+h.slice(1),art=a.closest('article'),nm=art.querySelector('h3').textContent+' ('+art.querySelector('.yr').textContent+')';
 const mn=document.createElement('div');mn.className='shm';mn.innerHTML=`<button type="button" data-a="c">${t.cpl}</button>`+(navigator.share?`<button type="button" data-a="s">${t.shv}</button>`:'');a.parentNode.style.position='relative';a.after(mn);a.classList.add('open');
 mn.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;mn.remove();a.classList.remove('open');history.replaceState(null,'',h);
 if(b.dataset.a==='s'){navigator.share({title:nm,url:u}).catch(()=>{});return}
