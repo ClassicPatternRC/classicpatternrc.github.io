@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://classicpatternrc.github.io/">
 <meta property="og:title" content="Classic Pattern y Sport, hasta 1996">
 <meta property="og:description" content="Más de 400 aeromodelos RC de acrobacia, de 1958 a 1996, con foto, año, diseñador y fuente.">
-<meta property="og:image" content="https://classicpatternrc.github.io/og.jpg">
+<meta property="og:image" content="https://classicpatternrc.github.io/og-2.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -69,6 +69,26 @@ html[lang=es] .fly .fl[data-lang=es],html[lang=en] .fly .fl[data-lang=en]{displa
 @media(max-width:600px){.fly{align-items:flex-start}}
 article>img{cursor:zoom-in}#lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.9);display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}#lb.on{display:flex}#lb img{max-width:100%;max-height:calc(100vh - 80px);object-fit:contain;border-radius:6px;background:#fff}#lb p{color:#fff;margin:10px 0 0;font-size:15px;text-align:center}#lb button{position:absolute;top:10px;right:14px;background:none;border:0;color:#fff;font-size:34px;line-height:1;cursor:pointer;min-width:44px;min-height:44px}
 .wc td a{color:inherit;text-decoration:underline;text-decoration-color:rgba(127,127,127,.6);text-underline-offset:3px}.wc td a:hover{color:#c8102e}
+
+/* --- colores del Fly-In (24-12-2026): crema, franjas roja/naranja/amarilla, fondo rosado --- */
+:root{color-scheme:light;--bg:#fae9eb;--ink:#1a1a1a;--mut:#5a5355;--red:#c0282d;--ora:#e17739;--ama:#f1b342;--crema:#fbfaf5;--line:#e3d3d5;--card:#fff;--logo:210px;--fr:44px;--pad:max(5vw,16px)}
+header{display:grid;grid-template-columns:var(--logo) 1fr auto;grid-template-rows:minmax(calc((var(--logo) - var(--fr))/2),auto) var(--fr) minmax(calc((var(--logo) - var(--fr))/2),auto);column-gap:clamp(18px,2.5vw,34px);padding:14px var(--pad);background:var(--crema);color:var(--ink);border-bottom:10px solid var(--red)}
+header::after{display:none}
+header::before{content:"";grid-row:2;grid-column:1/-1;margin:0 calc(-1*var(--pad));background:linear-gradient(to bottom,var(--red) 27.3%,transparent 0 36.4%,var(--ora) 0 63.6%,transparent 0 72.7%,var(--ama) 0)}
+.logo{grid-row:2;grid-column:1;float:none;width:var(--logo);height:var(--logo);margin:calc((var(--fr) - var(--logo))/2) 0;filter:drop-shadow(0 3px 5px rgba(0,0,0,.25))}
+header h1{grid-row:1;grid-column:2;align-self:end;margin:0 0 12px;font-size:clamp(28px,2.7vw,50px);text-wrap:balance;overflow:visible}
+header p{grid-row:3;grid-column:2;margin:12px 0 0;max-width:95ch;font-size:15px;line-height:1.45}
+.tr{display:contents}.lg{grid-row:1;grid-column:3;align-self:start;justify-self:end}header .fb{grid-row:3;grid-column:3;align-self:start;margin-top:14px;border-color:var(--red);color:var(--red)}header .fb:hover{background:var(--red);color:#fff}
+.lg button[aria-pressed=true]{border-color:var(--ink)}
+.bar{border-bottom:3px solid var(--red)}.bar input[type=checkbox]{accent-color:var(--red)}
+h2{border-top-color:var(--red)}.wc th{border-bottom-color:var(--red)}
+article:hover{border-color:var(--ora)}.wc td a:hover{color:var(--red)}
+@media(max-width:700px){:root{--logo:118px;--fr:33px}
+header{grid-template-columns:var(--logo) 1fr;grid-template-rows:auto auto var(--fr) calc((var(--logo) - var(--fr))/2 + 6px) auto;column-gap:14px;padding-top:6px}
+header::before,.logo{grid-row:3}.lg{grid-row:1;grid-column:2;justify-self:end}
+header h1{grid-row:2;font-size:clamp(21px,6.4vw,34px);margin-bottom:9px}
+header .fb{grid-row:4;grid-column:2;justify-self:end;align-self:center;margin:0;padding:4px 12px}
+header p{grid-row:5;grid-column:1/-1;margin-top:4px}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
