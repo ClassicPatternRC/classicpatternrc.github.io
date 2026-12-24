@@ -70,8 +70,8 @@ html[lang=es] .fly .fl[data-lang=es],html[lang=en] .fly .fl[data-lang=en]{displa
 article>img{cursor:zoom-in}#lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.9);display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}#lb.on{display:flex}#lb img{max-width:100%;max-height:calc(100vh - 80px);object-fit:contain;border-radius:6px;background:#fff}#lb p{color:#fff;margin:10px 0 0;font-size:15px;text-align:center}#lb button{position:absolute;top:10px;right:14px;background:none;border:0;color:#fff;font-size:34px;line-height:1;cursor:pointer;min-width:44px;min-height:44px}
 .wc td a{color:inherit;text-decoration:underline;text-decoration-color:rgba(127,127,127,.6);text-underline-offset:3px}.wc td a:hover{color:#c8102e}
 
-/* --- colores del Fly-In (24-12-2026): crema, franjas roja/naranja/amarilla, fondo rosado --- */
-:root{color-scheme:light;--bg:#fae9eb;--ink:#1a1a1a;--mut:#5a5355;--red:#c0282d;--ora:#e17739;--ama:#f1b342;--crema:#fbfaf5;--line:#e3d3d5;--card:#fff;--logo:210px;--fr:44px;--pad:max(5vw,16px)}
+/* --- colores del Fly-In (24-12-2026): crema, franjas roja/naranja/amarilla, fondo naranjo muy claro --- */
+:root{color-scheme:light;--bg:#fdeedd;--ink:#1a1a1a;--mut:#5c534b;--red:#c0282d;--ora:#e17739;--ama:#f1b342;--crema:#fbfaf5;--line:#ead8c5;--card:#fff;--logo:210px;--fr:44px;--pad:max(5vw,16px)}
 header{display:grid;grid-template-columns:var(--logo) 1fr auto;grid-template-rows:minmax(calc((var(--logo) - var(--fr))/2),auto) var(--fr) minmax(calc((var(--logo) - var(--fr))/2),auto);column-gap:clamp(18px,2.5vw,34px);padding:14px var(--pad);background:var(--crema);color:var(--ink);border-bottom:10px solid var(--red)}
 header::after{display:none}
 header::before{content:"";grid-row:2;grid-column:1/-1;margin:0 calc(-1*var(--pad));background:linear-gradient(to bottom,var(--red) 27.3%,transparent 0 36.4%,var(--ora) 0 63.6%,transparent 0 72.7%,var(--ama) 0)}
